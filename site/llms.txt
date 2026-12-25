@@ -1,0 +1,9 @@
+# প্রাইভেসি-ফার্স্ট ফেস হাজিরা
+
+> মুখ চিনে হাজিরা নেওয়ার ডেমো। সবকিছু আপনার ব্রাউজারেই হয়, ছবি কোথাও পাঠানো বা সেভ করা হয় না।
+
+Base URL: https://face-attendance-yusuf.vercel.app/
+
+## Pages
+
+- [প্রাইভেসি-ফার্স্ট ফেস হাজিরা](https://face-attendance-yusuf.vercel.app/index.md): the full page as Markdown

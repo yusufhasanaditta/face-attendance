@@ -6,6 +6,8 @@ __pycache__/
 *.db
 *.db-*
 *.csv
-models/
+/models/
 *.srt
 /recordings/
+
+.vercel

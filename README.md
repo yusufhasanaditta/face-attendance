@@ -2,6 +2,8 @@
 
 Marks attendance from a photo or webcam, fully offline. It asks for consent, never saves a photo, and can erase a person completely.
 
+**Live demo:** https://face-attendance-yusuf.vercel.app (runs in your browser; photos are never uploaded)
+
 ```text
 $ python app.py enroll রহিম a1.png a2.png a3.png
 Error: Ask the person first, then add --consent
@@ -65,6 +67,10 @@ These are clean, front-facing studio photos of a small group. Expect more errors
 - It handles one face per picture.
 - Webcam mode is tested with simulated frames only, not yet with a real camera.
 - Offer another way to sign in for anyone who does not consent.
+
+## Web demo
+
+`site/` is a browser version of the same matching rules, using ONNX Runtime Web. It keeps everything in memory and forgets it when the page closes. It has no reports, expiry or database, and its camera button marks from a single frame. Publish it with `vercel deploy --prod`. After changing the page text, run `python build_text.py site`.
 
 ## Tests
 

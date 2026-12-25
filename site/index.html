@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>প্রাইভেসি-ফার্স্ট ফেস হাজিরা</title>
+<meta name="description" content="মুখ চিনে হাজিরা নেওয়ার ডেমো। সবকিছু আপনার ব্রাউজারেই হয়, ছবি কোথাও পাঠানো বা সেভ করা হয় না।">
+<link rel="canonical" href="https://face-attendance-yusuf.vercel.app/">
+<link rel="alternate" type="text/markdown" href="/index.md">
+<meta property="og:title" content="প্রাইভেসি-ফার্স্ট ফেস হাজিরা">
+<meta property="og:description" content="মুখ চিনে হাজিরা নেওয়ার ডেমো। সবকিছু আপনার ব্রাউজারেই হয়, ছবি কোথাও পাঠানো বা সেভ করা হয় না।">
+<meta property="og:url" content="https://face-attendance-yusuf.vercel.app/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "প্রাইভেসি-ফার্স্ট ফেস হাজিরা", "url": "https://face-attendance-yusuf.vercel.app/", "inLanguage": "bn", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "description": "মুখ চিনে হাজিরা নেওয়ার ডেমো। সবকিছু আপনার ব্রাউজারেই হয়, ছবি কোথাও পাঠানো বা সেভ করা হয় না।"}</script>
+<style>
+  :root { --ink:#221c35; --paper:#f1eff5; --accent:#4b2e83 }
+  * { box-sizing:border-box }
+  [hidden] { display:none !important }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.65 "Noto Sans Bengali","Nirmala UI",sans-serif }
+  main { width:min(100%,720px); margin:auto; padding:40px 20px; display:grid; grid-template-columns:minmax(0,1fr); gap:20px }
+  h1 { font-size:30px; line-height:1.3; margin:0 0 8px } h2 { font-size:21px; margin:0 0 8px }
+  p, ul { margin:0 0 8px }
+  a { color:inherit }
+  .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+  button, .file { font:inherit; min-height:48px; padding:9px 20px; border-radius:6px; border:1px solid var(--ink); background:none; color:inherit; cursor:pointer }
+  button.main { background:var(--accent); border-color:var(--accent); color:#fff }
+  button:disabled, .file:has(:disabled) { opacity:.5; cursor:not-allowed }
+  .file input { position:absolute; opacity:0; width:1px; height:1px }
+  :focus-visible, .file:focus-within { outline:3px solid #c0791b; outline-offset:2px }
+  .step { border-top:1px solid #b9b2c9; padding-top:20px }
+  label.line { display:flex; gap:10px; align-items:center; min-height:44px }
+  input[type=checkbox] { width:22px; height:22px; accent-color:var(--accent) }
+  input[type=text] { font:inherit; min-height:48px; padding:8px 12px; border:1px solid #81799a; border-radius:6px; background:#fff; color:inherit; flex:1; min-width:0 }
+  video { width:100%; max-width:480px; border-radius:6px; background:#000 }
+  table { width:100%; border-collapse:collapse }
+  th, td { text-align:start; padding:8px 4px; border-bottom:1px solid #cfc9db; overflow-wrap:anywhere }
+  #status { font-size:19px; font-weight:600 }
+</style>
+</head>
+<body>
+<main>
+  <header data-text>
+    <h1>প্রাইভেসি-ফার্স্ট ফেস হাজিরা</h1>
+    <p>মুখ চিনে হাজিরা নেওয়ার ডেমো। সবকিছু আপনার ব্রাউজারেই হয়, ছবি কোথাও পাঠানো বা সেভ করা হয় না। পেজ বন্ধ করলেই সব মুছে যায়।</p>
+  </header>
+  <div class="row"><button id="load" class="main">শুরু করুন (৩৯ MB নামবে)</button></div>
+  <p id="status" role="status">শুরু করতে বোতাম চাপুন।</p>
+  <div id="app" hidden>
+    <div class="row"><button id="camera">ক্যামেরা চালু</button></div>
+    <video id="video" playsinline muted hidden></video>
+    <div class="step">
+      <h2>১. মানুষ যোগ করুন</h2>
+      <div class="row"><input id="name" type="text" maxlength="60" aria-label="নাম" placeholder="নাম" autocomplete="off"></div>
+      <label class="line"><input id="consent" type="checkbox"> এই মানুষটি নিজে রাজি হয়েছেন</label>
+      <div class="row">
+        <button id="enrollCamera" disabled>ক্যামেরা থেকে যোগ</button>
+        <label class="file">ছবি থেকে যোগ<input id="enrollFile" type="file" accept="image/*" multiple></label>
+      </div>
+    </div>
+    <div class="step">
+      <h2>২. হাজিরা নিন</h2>
+      <div class="row">
+        <button id="markCamera" class="main" disabled>ক্যামেরা থেকে হাজিরা</button>
+        <label class="file">ছবি থেকে হাজিরা<input id="markFile" type="file" accept="image/*"></label>
+      </div>
+    </div>
+    <div class="step">
+      <h2>আজকের হাজিরা</h2>
+      <table><thead><tr><th>নাম</th><th>অবস্থা</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </div>
+  <section class="step" data-text>
+    <h2>যা জানা দরকার</h2>
+    <ul>
+      <li>কারও ছাপা ছবি দেখিয়ে একে ঠকানো যায়। বেতন, পরীক্ষা বা দরজা খোলার কাজে ব্যবহার করবেন না।</li>
+      <li>একবারে একজনের মুখ দেখাতে হয়।</li>
+      <li>হাজিরা জমা রাখা, CSV ও মেয়াদ শেষে মুছে ফেলার জন্য GitHub-এর Python সংস্করণ নিন।</li>
+    </ul>
+    <p>মডেল: OpenCV Zoo-র YuNet (MIT) ও SFace (Apache-2.0)।</p>
+    <p><a href="https://github.com/yusufhasanaditta/face-attendance">GitHub-এ কোড দেখুন</a></p>
+  </section>
+</main>
+<script type="module" src="/main.js"></script>
+</body>
+</html>
