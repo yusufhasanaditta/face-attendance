@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+# Personal data: never publish face data, attendance or recordings
+*.db
+*.db-*
+*.csv
+models/
+*.srt
+/recordings/
